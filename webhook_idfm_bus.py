@@ -546,6 +546,12 @@ def _discord_headers() -> dict:
     return {"User-Agent": "IDFM-Bus-Webhook/1.0 (Python-urllib; webhook info trafic)"}
 
 
+def _embeds_payload(embeds: list[dict]) -> dict:
+    # Volontairement AUCUN "username" : on garde le nom (et l'avatar)
+    # configurés sur le webhook Discord lui-même, tels que mis par l'admin.
+    return {"embeds": embeds}
+
+
 def send_embeds(webhook_url: str, embeds: list[dict], timeout: int = 30) -> list[str]:
     """
     POST par paquets de 10 embeds (limite Discord), retry sur 429.
@@ -556,9 +562,7 @@ def send_embeds(webhook_url: str, embeds: list[dict], timeout: int = 30) -> list
     message_ids: list[str] = []
     for start in range(0, len(embeds), DISCORD_MAX_EMBEDS_PER_MESSAGE):
         chunk = embeds[start : start + DISCORD_MAX_EMBEDS_PER_MESSAGE]
-        payload = json.dumps(
-            {"username": "IDFM Bus — Info trafic", "embeds": chunk}, ensure_ascii=False
-        ).encode("utf-8")
+        payload = json.dumps(_embeds_payload(chunk), ensure_ascii=False).encode("utf-8")
         for attempt in range(4):
             req = urllib.request.Request(
                 url,

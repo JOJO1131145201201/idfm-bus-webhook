@@ -210,6 +210,12 @@ class TestEmbed(unittest.TestCase):
         self.assertEqual(mod.format_date_fr("20250113T000000"), "lundi 13 janvier 2025")
         self.assertEqual(mod.format_date_fr("20250901T000000"), "lundi 1 septembre 2025")
 
+    def test_payload_garde_le_nom_du_webhook(self):
+        # Aucun username forcé : Discord affiche le nom configuré sur le webhook
+        payload = mod._embeds_payload([{"title": "x"}])
+        self.assertNotIn("username", payload)
+        self.assertEqual(payload["embeds"], [{"title": "x"}])
+
     def test_troncature_discord_embed_preserve_le_final(self):
         payload = sample_payload()
         payload["disruptions"][0]["message"] = "<p>" + "x" * 9000 + "</p>"
