@@ -354,21 +354,36 @@ def severity_style(severity: str) -> tuple[str, str, int]:
     return "🔵", "Information", 0x3498DB
 
 
+# Emojis custom du serveur FINAL (Rive Gauche, guild 1371045076796702870),
+# relevés via l'API bot. Un message webhook/API ne rend PAS les shortcodes
+# tapés au clavier (':70:' reste littéral) : il faut la syntaxe complète
+# '<:70:ID_EMOJI>'. Si un emoji est recréé côté serveur, son ID change :
+# mettre à jour ce mapping. Lignes sans emoji ici -> repli en gras.
+LINE_EMOJI_IDS = {
+    "30": "1567644535276830920",
+    "70": "1567644651819765952",
+    "82": "1567644672665325678",
+    "169": "1567644726486761493",
+    "171": "1567644754735534232",
+    "260": "1567644902664437821",
+}
+
+
 def line_badges(
     labels: list[str], use_line_emojis: bool = True, separator: str = " "
 ) -> str:
     """
-    Badges de ligne façon ':70:' (emoji custom du serveur, si présent),
-    sinon numéros en gras. Les noms d'emojis Discord n'acceptent que
-    lettres/chiffres/_ (ex. '95-44' -> ':95_44:').
+    Badges de ligne pour messages API : '<:70:ID>' si l'emoji existe sur le
+    serveur final, sinon numéro en gras (jamais de ':70:' littéral illisible).
     """
     if not labels:
         return "?"
-    if not use_line_emojis:
-        return separator.join(f"**{label}**" for label in labels)
-    return separator.join(
-        f":{re.sub(r'[^A-Za-z0-9_]', '_', label.strip())}:" for label in labels
-    )
+    parts: list[str] = []
+    for label in labels:
+        clean = re.sub(r"[^A-Za-z0-9_]", "_", label.strip())
+        emoji_id = LINE_EMOJI_IDS.get(clean) if use_line_emojis else None
+        parts.append(f"<:{clean}:{emoji_id}>" if emoji_id else f"**{label}**")
+    return separator.join(parts)
 
 
 def join_fr(items: list[str]) -> str:

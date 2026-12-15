@@ -159,7 +159,7 @@ class TestEmbed(unittest.TestCase):
         # En-tête d'origine, dates FR complètes (13/01/2025 = lundi)
         self.assertTrue(
             desc.startswith(
-                "⚠:oncoming_bus: Lignes :114: - Du lundi 13 janvier 2025 à 18:00 "
+                "⚠:oncoming_bus: Lignes **114** - Du lundi 13 janvier 2025 à 18:00 "
                 "au lundi 13 janvier 2025 à 23:00\n\n"
             )
         )
@@ -170,7 +170,7 @@ class TestEmbed(unittest.TestCase):
             ":x: Les arrêts Rue du Parc - Vaillant Couturier ne seront pas desservis.", desc
         )
         self.assertIn("Veuillez nous excuser pour la gêne occasionnée.", desc)
-        self.assertTrue(desc.endswith("Lignes concernées\n:114:"))
+        self.assertTrue(desc.endswith("Lignes concernées\n**114**"))
         # Aucune source, aucun champ technique
         self.assertNotIn("Source", str(embed))
         self.assertNotIn("footer", embed)
@@ -183,11 +183,22 @@ class TestEmbed(unittest.TestCase):
         item = mod.select_relevant(payload, ["114"])[0]
         embed = mod.build_embed(item)
         self.assertEqual(embed["title"], "🚌 Ligne 114 — 🚧 Travaux")
-        self.assertTrue(embed["description"].startswith(":construction: ⚠:oncoming_bus: Lignes :114: - "))
+        self.assertTrue(embed["description"].startswith(":construction: ⚠:oncoming_bus: Lignes **114** - "))
         # Sans emojis custom : titre Unicode inchangé, badges en gras dans la description
         no_emoji = mod.build_embed(item, use_line_emojis=False)
         self.assertEqual(no_emoji["title"], "🚌 Ligne 114 — 🚧 Travaux")
         self.assertIn("Lignes **114** -", no_emoji["description"])
+
+    def test_badges_syntaxe_complete_avec_ids_serveur_final(self):
+        # Les messages API/webhook exigent <:nom:ID>, pas le shortcode clavier :70:
+        self.assertEqual(mod.line_badges(["169"]), "<:169:1567644726486761493>")
+        self.assertEqual(
+            mod.line_badges(["169", "171"], separator=", "),
+            "<:169:1567644726486761493>, <:171:1567644754735534232>",
+        )
+        # PC1 n'a pas d'emoji sur le serveur final -> repli gras, jamais de littéral
+        self.assertEqual(mod.line_badges(["PC1"]), "**PC1**")
+        self.assertEqual(mod.line_badges(["70"], use_line_emojis=False), "**70**")
 
     def test_arrets_tries_alpha_et_jointure_fr(self):
         payload = sample_payload()
@@ -225,7 +236,7 @@ class TestEmbed(unittest.TestCase):
         self.assertLessEqual(len(embed["title"]), 256)
         self.assertLessEqual(len(embed["description"]), 4096)
         # Le bloc final survit à la troncature du détail
-        self.assertTrue(embed["description"].rstrip().endswith(":114:"))
+        self.assertTrue(embed["description"].rstrip().endswith("**114**"))
 
 
 class TestFingerprintEtDates(unittest.TestCase):

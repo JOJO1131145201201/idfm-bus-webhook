@@ -124,12 +124,16 @@ webhook seul — deux méthodes via `nettoyage_discord.py` (aperçu sans
    Le bot liste les messages récents, seuls ceux de TON webhook
    (`webhook_id` correspondant à l'URL du `.env`) sont ciblés.
 
-**Badges `:70:`** : ils ne s'affichent que si ton serveur Discord possède des
-emojis personnalisés nommés `169`, `171`, `260`, `30`, `70`, `82`, `PC1`,
-`PC2`, `PC3` (Paramètres du serveur → Emoji → Téléverser, puis donne-leur
-exactement ces noms). Sans ces emojis, Discord affiche `:70:` en toutes
-lettres : dans ce cas mets `LINE_EMOJIS=false` dans `.env` (les numéros
-s'afficheront en gras normal).
+**Badges de ligne** : un envoi webhook/API ne rend pas les shortcodes tapés
+au clavier (`:70:` resterait littéral, y compris dans la description).
+Le code utilise donc la syntaxe complète `<:70:ID>` avec les IDs relevés
+sur le serveur final (mapping `LINE_EMOJI_IDS` dans le script : 169, 171,
+260, 30, 70, 82). Dans le **titre**, même la syntaxe complète ne rend pas :
+le titre reste en emoji Unicode (« 🚌 Ligne 70 — 🚧 Travaux »).
+Lignes sans emoji dans le mapping (ex. PC1/2/3 tant qu'ils ne sont pas
+créés sur le serveur) → numéro en gras. Si un emoji est recréé, son ID
+change : mets à jour le mapping. `LINE_EMOJIS=false` dans `.env` désactive
+tous les badges (gras seul).
 
 Pour que ça tourne 24/7, laisse la fenêtre ouverte sur ta machine, ou mets-le
 sur un petit serveur/VPS (le script ne dépend de rien). Sous Windows avancé :
