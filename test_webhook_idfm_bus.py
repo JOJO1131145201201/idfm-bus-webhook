@@ -264,6 +264,17 @@ class TestEmbed(unittest.TestCase):
         # Sans marqueur : inchangé
         self.assertEqual(mod.format_body_details("La ligne 114 est déviée."), "La ligne 114 est déviée.")
 
+    def test_chunking_taille_cumulee_discord(self):
+        # 14 embeds de ~800 car. : 10/message dépasserait les 6000 cumulés de Discord
+        embeds = [{"title": "t", "description": "x" * 800} for _ in range(14)]
+        chunks = mod._chunk_embeds(embeds)
+        self.assertEqual(sum(len(c) for c in chunks), 14)
+        for chunk in chunks:
+            self.assertLessEqual(len(chunk), 10)
+            self.assertLessEqual(sum(mod._embed_size(e) for e in chunk), 5500)
+        self.assertGreater(len(chunks), 1)  # au moins 2 messages
+        self.assertEqual(chunks[0][0], embeds[0])  # ordre préservé
+
     def test_dates_fr_sans_heure_a_minuit(self):
         self.assertEqual(mod.format_date_fr("20250113T000000"), "lundi 13 janvier 2025")
         self.assertEqual(mod.format_date_fr("20250901T000000"), "lundi 1 septembre 2025")

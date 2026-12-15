@@ -647,16 +647,46 @@ def _embeds_payload(embeds: list[dict]) -> dict:
     return {"embeds": embeds}
 
 
+def _embed_size(embed: dict) -> int:
+    size = len(embed.get("title", "")) + len(embed.get("description", ""))
+    size += len((embed.get("footer") or {}).get("text", ""))
+    for f in embed.get("fields", []) or []:
+        size += len(f.get("name", "")) + len(f.get("value", ""))
+    return size
+
+
+def _chunk_embeds(
+    embeds: list[dict], max_embeds: int = DISCORD_MAX_EMBEDS_PER_MESSAGE, max_total: int = 5500
+) -> list[list[dict]]:
+    """
+    Regroupe les embeds par message Discord : max 10 embeds ET total
+    <= max_total caractères (Discord rejette tout message > 6000 au total,
+    même si chaque embed est individuellement sous les 4096).
+    """
+    chunks: list[list[dict]] = []
+    current: list[dict] = []
+    current_size = 0
+    for embed in embeds:
+        size = _embed_size(embed)
+        if current and (len(current) >= max_embeds or current_size + size > max_total):
+            chunks.append(current)
+            current, current_size = [], 0
+        current.append(embed)
+        current_size += size
+    if current:
+        chunks.append(current)
+    return chunks
+
+
 def send_embeds(webhook_url: str, embeds: list[dict], timeout: int = 30) -> list[str]:
     """
-    POST par paquets de 10 embeds (limite Discord), retry sur 429.
-    Retourne les IDs des messages créés (grâce à ?wait=true) : indispensables
-    pour pouvoir supprimer plus tard le résumé précédent.
+    POST par paquets d'embeds (limite Discord 10/message et 6000 caractères
+    cumulés), retry sur 429. Retourne les IDs des messages créés (grâce à
+    ?wait=true) : indispensables pour supprimer plus tard le résumé précédent.
     """
     url = webhook_url + ("&wait=true" if "?" in webhook_url else "?wait=true")
     message_ids: list[str] = []
-    for start in range(0, len(embeds), DISCORD_MAX_EMBEDS_PER_MESSAGE):
-        chunk = embeds[start : start + DISCORD_MAX_EMBEDS_PER_MESSAGE]
+    for chunk in _chunk_embeds(embeds):
         payload = json.dumps(_embeds_payload(chunk), ensure_ascii=False).encode("utf-8")
         for attempt in range(4):
             req = urllib.request.Request(
