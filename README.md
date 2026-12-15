@@ -74,7 +74,7 @@ maximum), au format des annonces d'origine :
 >
 > (texte PRIM nettoyé du HTML)
 >
-> :x: Les arrêts Cité - Palais de Justice, Hôtel de Ville, Mazarine et Saint-Michel ne seront pas desservis.
+> :x: Les arrêts **Cité - Palais de Justice**, **Hôtel de Ville**, **Mazarine** et **Saint-Michel** ne seront pas desservis.
 >
 > Veuillez nous excuser pour la gêne occasionnée.
 >
@@ -130,10 +130,13 @@ Le code utilise donc la syntaxe complète `<:70:ID>` avec les IDs relevés
 sur le serveur final (mapping `LINE_EMOJI_IDS` dans le script : 169, 171,
 260, 30, 70, 82). Dans le **titre**, même la syntaxe complète ne rend pas :
 le titre reste en emoji Unicode (« 🚌 Ligne 70 — 🚧 Travaux »).
-Lignes sans emoji dans le mapping (ex. PC1/2/3 tant qu'ils ne sont pas
-créés sur le serveur) → numéro en gras. Si un emoji est recréé, son ID
-change : mets à jour le mapping. `LINE_EMOJIS=false` dans `.env` désactive
-tous les badges (gras seul).
+Lignes sans emoji dans le mapping → numéro en gras. PC1/PC2/PC3 utilisent
+tous l'emoji `:PC:` du serveur. Dans le détail PRIM, les mentions
+« ligne 70 » / « bus PC2 » sont aussi remplacées par l'emoji de la ligne
+(le contexte « ligne/bus » est exigé pour ne pas toucher aux dates), et
+les noms d'arrêts impactés sont mis en gras. Si un emoji est recréé, son
+ID change : mets à jour le mapping. `LINE_EMOJIS=false` dans `.env`
+désactive tous les badges (gras seul).
 
 Pour que ça tourne 24/7, laisse la fenêtre ouverte sur ta machine, ou mets-le
 sur un petit serveur/VPS (le script ne dépend de rien). Sous Windows avancé :

@@ -366,7 +366,24 @@ LINE_EMOJI_IDS = {
     "169": "1567644726486761493",
     "171": "1567644754735534232",
     "260": "1567644902664437821",
+    "PC": "1567644698603032597",
 }
+
+
+def emoji_badge(label: str, use_line_emojis: bool = True) -> str | None:
+    """
+    Badge emoji d'une ligne, ou None si aucun emoji connu.
+    PC1/PC2/PC3 -> l'emoji ':PC:' du serveur (demandé par l'utilisateur).
+    """
+    if not use_line_emojis:
+        return None
+    clean = re.sub(r"[^A-Za-z0-9_]", "_", str(label).strip())
+    emoji_id = LINE_EMOJI_IDS.get(clean)
+    if emoji_id:
+        return f"<:{clean}:{emoji_id}>"
+    if clean.upper().startswith("PC") and "PC" in LINE_EMOJI_IDS:
+        return f"<:PC:{LINE_EMOJI_IDS['PC']}>"
+    return None
 
 
 def line_badges(
@@ -378,12 +395,41 @@ def line_badges(
     """
     if not labels:
         return "?"
-    parts: list[str] = []
-    for label in labels:
-        clean = re.sub(r"[^A-Za-z0-9_]", "_", label.strip())
-        emoji_id = LINE_EMOJI_IDS.get(clean) if use_line_emojis else None
-        parts.append(f"<:{clean}:{emoji_id}>" if emoji_id else f"**{label}**")
+    parts = [emoji_badge(label, use_line_emojis) or f"**{label}**" for label in labels]
     return separator.join(parts)
+
+
+def replace_line_mentions(text: str, labels: list[str], use_line_emojis: bool = True) -> str:
+    """
+    Dans le détail PRIM, remplace les mentions 'ligne 70' / 'bus PC2' par
+    l'emoji de la ligne (uniquement si l'emoji existe). Le contexte
+    'ligne/bus' est exigé : un '30' de date ('30 novembre') n'est pas touché.
+    """
+    if not use_line_emojis or not text:
+        return text
+    mapping: dict[str, str] = {}
+    for label in labels:
+        badge = emoji_badge(label, True)
+        if badge:
+            mapping[str(label).casefold()] = badge
+            if str(label).upper().startswith("PC"):
+                mapping.setdefault("pc", emoji_badge("PC", True))
+    if not mapping:
+        return text
+    tokens = sorted(mapping, key=len, reverse=True)
+    pattern = re.compile(
+        r"(?i)\b(lignes?|bus)(\s+)(" + "|".join(re.escape(t) for t in tokens) + r")(?![A-Za-z0-9])"
+    )
+    return pattern.sub(lambda m: f"{m.group(1)}{m.group(2)}{mapping[m.group(3).casefold()]}", text)
+
+
+def bold_stop_names(text: str, stop_names: list[str]) -> str:
+    """Met en gras les noms d'arrêts impactés cités dans le détail PRIM."""
+    names = sorted({n for n in stop_names if n}, key=len, reverse=True)
+    if not text or not names:
+        return text
+    pattern = re.compile("|".join(re.escape(n) for n in names))
+    return pattern.sub(lambda m: f"**{m.group(0)}**", text)
 
 
 def join_fr(items: list[str]) -> str:
@@ -451,12 +497,15 @@ def build_embed(item: RelevantDisruption, use_line_emojis: bool = True) -> dict:
         header_line = f"{prefix} Lignes {badges_csv}"
 
     body = strip_html(d.get("message") or d.get("shortMessage") or d.get("title") or "")
+    # Mentions de lignes -> emoji de la ligne ; noms d'arrêts -> gras
+    body = replace_line_mentions(body, labels, use_line_emojis)
+    body = bold_stop_names(body, item.impacted_stop_names)
 
     stops_line = ""
     if item.impacted_stop_names:
         # Tri alphabétique : l'ordre PRIM est instable d'un appel à l'autre.
         stops_sorted = sorted(set(item.impacted_stop_names), key=str.casefold)
-        shown = stops_sorted[:10]
+        shown = [f"**{name}**" for name in stops_sorted[:10]]
         stops_text = join_fr(shown)
         if len(stops_sorted) > 10:
             stops_text += f" (+{len(stops_sorted) - 10} autres)"

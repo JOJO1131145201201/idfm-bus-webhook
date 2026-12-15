@@ -167,7 +167,7 @@ class TestEmbed(unittest.TestCase):
         self.assertIn("La ligne 114 est déviée.", desc)
         self.assertNotIn("<p>", desc)
         self.assertIn(
-            ":x: Les arrêts Rue du Parc - Vaillant Couturier ne seront pas desservis.", desc
+            ":x: Les arrêts **Rue du Parc - Vaillant Couturier** ne seront pas desservis.", desc
         )
         self.assertIn("Veuillez nous excuser pour la gêne occasionnée.", desc)
         self.assertTrue(desc.endswith("Lignes concernées\n**114**"))
@@ -196,8 +196,9 @@ class TestEmbed(unittest.TestCase):
             mod.line_badges(["169", "171"], separator=", "),
             "<:169:1567644726486761493>, <:171:1567644754735534232>",
         )
-        # PC1 n'a pas d'emoji sur le serveur final -> repli gras, jamais de littéral
-        self.assertEqual(mod.line_badges(["PC1"]), "**PC1**")
+        # PC1/PC2/PC3 -> l'emoji :PC: du serveur final
+        self.assertEqual(mod.line_badges(["PC1"]), "<:PC:1567644698603032597>")
+        self.assertEqual(mod.line_badges(["PC3"]), "<:PC:1567644698603032597>")
         self.assertEqual(mod.line_badges(["70"], use_line_emojis=False), "**70**")
 
     def test_arrets_tries_alpha_et_jointure_fr(self):
@@ -213,8 +214,32 @@ class TestEmbed(unittest.TestCase):
         item = mod.select_relevant(payload, ["114"])[0]
         desc = mod.build_embed(item)["description"]
         self.assertIn(
-            ":x: Les arrêts Alpha Gare et Rue du Parc - Vaillant Couturier ne seront pas desservis.",
+            ":x: Les arrêts **Alpha Gare** et **Rue du Parc - Vaillant Couturier** ne seront pas desservis.",
             desc,
+        )
+
+    def test_mentions_ligne_remplacees_par_emoji(self):
+        out = mod.replace_line_mentions("La ligne 70 est déviée, reprise le 30 novembre.", ["70"])
+        self.assertEqual(out, "La ligne <:70:1567644651819765952> est déviée, reprise le 30 novembre.")
+        out_pc = mod.replace_line_mentions("Le bus PC2 est dévié via la ligne PC.", ["PC2"])
+        self.assertEqual(
+            out_pc,
+            "Le bus <:PC:1567644698603032597> est dévié via la ligne <:PC:1567644698603032597>.",
+        )
+        # Ligne sans emoji connu : texte inchangé (pas de gras forcé dans le détail)
+        self.assertEqual(
+            mod.replace_line_mentions("La ligne 114 est déviée.", ["114"]),
+            "La ligne 114 est déviée.",
+        )
+
+    def test_arrets_en_gras_dans_le_detail(self):
+        out = mod.bold_stop_names(
+            "Les arrêts entre Hôtel de Ville et Saint-Michel ne sont plus desservis.",
+            ["Saint-Michel", "Hôtel de Ville"],
+        )
+        self.assertEqual(
+            out,
+            "Les arrêts entre **Hôtel de Ville** et **Saint-Michel** ne sont plus desservis.",
         )
 
     def test_dates_fr_sans_heure_a_minuit(self):
