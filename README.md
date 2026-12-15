@@ -67,7 +67,8 @@ python webhook_idfm_bus.py
 Sur Discord, chaque perturbation arrive en **embed** (regroupés par 10
 maximum), au format des annonces d'origine :
 
-> **:70: 🚧 Travaux — ligne 70** (titre)
+> **🚌 Ligne 70 — 🚧 Travaux** (titre ; les `:70:` littéraux ne se rendent
+> pas dans un titre Discord, ils sont dans la description)
 >
 > :construction: ⚠:oncoming_bus: Lignes :70: - Du samedi 17 octobre 2026 à 12:39 au mardi 22 décembre 2026 à 03:00
 >

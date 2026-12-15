@@ -153,8 +153,8 @@ class TestEmbed(unittest.TestCase):
     def test_embed_format_origine_sans_source(self):
         item = mod.select_relevant(sample_payload(), ["114"])[0]
         embed = mod.build_embed(item)
-        # Titre court : badge emoji de ligne + cause
-        self.assertEqual(embed["title"], ":114: ⚠️ Perturbation — ligne 114")
+        # Titre court en Unicode (les ':114:' littéraux ne rendent pas en titre)
+        self.assertEqual(embed["title"], "🚌 Ligne 114 — ⚠️ Perturbation")
         desc = embed["description"]
         # En-tête d'origine, dates FR complètes (13/01/2025 = lundi)
         self.assertTrue(
@@ -182,12 +182,12 @@ class TestEmbed(unittest.TestCase):
         payload["disruptions"][0]["cause"] = "TRAVAUX"
         item = mod.select_relevant(payload, ["114"])[0]
         embed = mod.build_embed(item)
-        self.assertEqual(embed["title"], ":114: 🚧 Travaux — ligne 114")
+        self.assertEqual(embed["title"], "🚌 Ligne 114 — 🚧 Travaux")
         self.assertTrue(embed["description"].startswith(":construction: ⚠:oncoming_bus: Lignes :114: - "))
-        self.assertEqual(
-            mod.build_embed(item, use_line_emojis=False)["title"],
-            "**114** 🚧 Travaux — ligne 114",
-        )
+        # Sans emojis custom : titre Unicode inchangé, badges en gras dans la description
+        no_emoji = mod.build_embed(item, use_line_emojis=False)
+        self.assertEqual(no_emoji["title"], "🚌 Ligne 114 — 🚧 Travaux")
+        self.assertIn("Lignes **114** -", no_emoji["description"])
 
     def test_arrets_tries_alpha_et_jointure_fr(self):
         payload = sample_payload()

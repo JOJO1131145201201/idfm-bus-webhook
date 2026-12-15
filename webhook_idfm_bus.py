@@ -395,7 +395,8 @@ CLOSING_LINE = "Veuillez nous excuser pour la gêne occasionnée."
 def build_embed(item: RelevantDisruption, use_line_emojis: bool = True) -> dict:
     """
     Embed au format des annonces d'origine, sans source ni champs techniques :
-      Titre       : badges + cause (« :70: 🚧 Travaux — ligne 70 »)
+      Titre       : « 🚌 Ligne 70 — 🚧 Travaux » (Unicode : les ':70:' littéraux
+                    ne se rendent pas dans un titre Discord)
       Description : ':construction: ⚠:oncoming_bus: Lignes :70: - Du … au …'
                     <détail PRIM nettoyé>
                     ':x: Les arrêts … ne seront pas desservis.'
@@ -414,9 +415,12 @@ def build_embed(item: RelevantDisruption, use_line_emojis: bool = True) -> dict:
     badges_csv = line_badges(labels, use_line_emojis, separator=", ")
     periods = d.get("applicationPeriods") or []
 
-    noun = "lignes" if len(labels) > 1 else "ligne"
+    noun = "Lignes" if len(labels) > 1 else "Ligne"
+    # Titre en emoji Unicode uniquement : les shortcodes ':70:' ne se rendent
+    # PAS dans un titre d'embed (texte littéral), alors qu'ils marchent
+    # dans la description (en-tête + bloc final ci-dessous).
     title = truncate(
-        f"{badges} {cause_icon} {cause_label} — {noun} {', '.join(labels)}",
+        f"🚌 {noun} {', '.join(labels)} — {cause_icon} {cause_label}",
         DISCORD_MAX_TITLE,
     )
 
