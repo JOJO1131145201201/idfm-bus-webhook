@@ -423,6 +423,32 @@ def replace_line_mentions(text: str, labels: list[str], use_line_emojis: bool = 
     return pattern.sub(lambda m: f"{m.group(1)}{m.group(2)}{mapping[m.group(3).casefold()]}", text)
 
 
+DETAIL_LABELS = ("Reprise estimée", "Quand", "Raison")
+
+
+def format_body_details(body: str) -> str:
+    """
+    Rend le détail PRIM plus lisible : 'Reprise estimée', 'Quand' et 'Raison'
+    deviennent des paragraphes séparés, et leur valeur (date/heure, motif)
+    est mise en gras. Ex. :
+        '… 03h00. Raison : travaux.' ->
+        '… 03h00.\\n\\nReprise estimée : **…03h00**.\\n\\nRaison : **travaux**.'
+    """
+    if not body:
+        return body
+    text = body
+    for label in DETAIL_LABELS:
+        text = re.sub(rf"(?<!\n)\s*({re.escape(label)}\s*:)", r"\n\n\1", text, flags=re.IGNORECASE)
+    for label in DETAIL_LABELS:
+        pattern = re.compile(rf"({re.escape(label)}\s*:\s*)([^.\n]+)", re.IGNORECASE)
+
+        def _bold(m: re.Match) -> str:
+            return f"{m.group(1)}**{m.group(2).strip()}**"
+
+        text = pattern.sub(_bold, text)
+    return text.strip()
+
+
 def bold_stop_names(text: str, stop_names: list[str]) -> str:
     """Met en gras les noms d'arrêts impactés cités dans le détail PRIM."""
     names = sorted({n for n in stop_names if n}, key=len, reverse=True)
@@ -500,6 +526,7 @@ def build_embed(item: RelevantDisruption, use_line_emojis: bool = True) -> dict:
     # Mentions de lignes -> emoji de la ligne ; noms d'arrêts -> gras
     body = replace_line_mentions(body, labels, use_line_emojis)
     body = bold_stop_names(body, item.impacted_stop_names)
+    body = format_body_details(body)
 
     stops_line = ""
     if item.impacted_stop_names:

@@ -242,6 +242,28 @@ class TestEmbed(unittest.TestCase):
             "Les arrêts entre **Hôtel de Ville** et **Saint-Michel** ne sont plus desservis.",
         )
 
+    def test_details_reprise_et_raison_separes_en_gras(self):
+        body = (
+            "La ligne 70 est déviée. Reprise estimée : mardi 22 décembre 2026, "
+            "à partir de 03h00. Raison : travaux."
+        )
+        self.assertEqual(
+            mod.format_body_details(body),
+            "La ligne 70 est déviée.\n\nReprise estimée : **mardi 22 décembre 2026, "
+            "à partir de 03h00**.\n\nRaison : **travaux**.",
+        )
+        quand = mod.format_body_details(
+            "La ligne 58 sera déviée. Quand : à partir du samedi 19 décembre 2026, "
+            "jusqu'au mercredi 23 décembre 2026. Raison : travaux."
+        )
+        self.assertIn(
+            "Quand : **à partir du samedi 19 décembre 2026, jusqu'au mercredi 23 décembre 2026**.",
+            quand,
+        )
+        self.assertTrue(quand.rstrip().endswith("Raison : **travaux**."))
+        # Sans marqueur : inchangé
+        self.assertEqual(mod.format_body_details("La ligne 114 est déviée."), "La ligne 114 est déviée.")
+
     def test_dates_fr_sans_heure_a_minuit(self):
         self.assertEqual(mod.format_date_fr("20250113T000000"), "lundi 13 janvier 2025")
         self.assertEqual(mod.format_date_fr("20250901T000000"), "lundi 1 septembre 2025")

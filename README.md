@@ -72,7 +72,11 @@ maximum), au format des annonces d'origine :
 >
 > :construction: ⚠:oncoming_bus: Lignes :70: - Du samedi 17 octobre 2026 à 12:39 au mardi 22 décembre 2026 à 03:00
 >
-> (texte PRIM nettoyé du HTML)
+> (texte PRIM nettoyé du HTML, mentions de lignes remplacées par leurs emojis)
+>
+> Reprise estimée : **mardi 22 décembre 2026, à partir de 03h00**
+>
+> Raison : **travaux**
 >
 > :x: Les arrêts **Cité - Palais de Justice**, **Hôtel de Ville**, **Mazarine** et **Saint-Michel** ne seront pas desservis.
 >
