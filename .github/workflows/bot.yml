@@ -1,0 +1,51 @@
+name: Info trafic bus IDFM
+
+# Tourne toutes les 5 minutes sur les serveurs GitHub (PC éteint possible).
+# GitHub peut retarder les cron de quelques minutes sous charge : c'est OK,
+# l'état anti-doublon persiste dans etat.json, commité à chaque passage.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}  # bouton "Run workflow" manuel pour tester
+
+concurrency:
+  group: idfm-bus-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write  # nécessaire pour committer etat.json mis à jour
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Récupérer les perturbations et poster sur Discord
+        run: python webhook_idfm_bus.py --once
+        env:
+          PRIM_API_KEY: ${{ secrets.PRIM_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BUS_LINES: "169,171,260,30,70,82,PC"
+          LINE_EMOJIS: "true"
+          SEND_INITIAL: "true"
+
+      - name: Sauvegarder l'état (etat.json) dans le repo
+        run: |
+          if git diff --quiet -- etat.json; then
+            echo "etat.json inchangé, rien à committer."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat.json
+          git commit -m "etat: mise à jour anti-doublon [skip ci]"
+          for i in 1 2 3; do
+            git push && break
+            echo "push refusé (repo mis à jour entre-temps), rebase et nouvel essai…"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done

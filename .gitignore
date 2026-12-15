@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+apercu.txt
+# etat.json est volontairement SUIVI par git : sur GitHub Actions, il est
+# commité à chaque passage pour conserver l'anti-doublon entre les runs.
+# Il ne contient aucun secret (empreintes de perturbations + ID du résumé).
