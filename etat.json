@@ -182,5 +182,9 @@
  "6d1ccd45-83fe-41d1-b78d-385f45ff4104|20261219T062812|Bus 21 : Travaux - Arrêt(s) non desservi(s)": "2026-12-19T06:00:34.415780+00:00",
  "0ba0844e-5fc8-4234-8a52-55a5cbcd8396|20261219T140213|Bus 74 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T13:32:07.939500+00:00",
  "004ee135-5520-4070-8a12-f4dbe4deb393|20261219T143213|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T14:04:26.518682+00:00",
- "__summary_message_id__": "1583847493966372955"
+ "daa7e731-0dbb-4d4b-9e7e-40016cea1e99|20261219T154319|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T15:03:08.637223+00:00",
+ "71f01d50-72e8-455b-9567-61c675c12e6c|20261219T154244|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T15:03:08.637223+00:00",
+ "86fdaf44-20a5-49af-8b63-29d0c7185e1e|20261219T154029|Bus 21 : Travaux - Arrêt(s) non desservi(s)": "2026-12-19T15:03:08.637223+00:00",
+ "99e67cfd-df0d-439c-9a65-9888ac0c8929|20261219T154434|Bus 96 : Travaux - Arrêt(s) non desservi(s)": "2026-12-19T15:03:08.637223+00:00",
+ "__summary_message_id__": "1583862264430071889"
 }
