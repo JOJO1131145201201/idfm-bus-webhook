@@ -213,5 +213,10 @@
  "b2bffd59-b2a0-46ca-ae92-84da8f381140|20261219T222818|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T21:36:59.357323+00:00",
  "07053ef0-e99a-443c-ad0f-3781ef6602dc|20261219T225009|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T22:03:04.092393+00:00",
  "59e90931-adf0-4daf-9541-c3afe023e71c|20261219T225027|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-19T22:03:04.092393+00:00",
- "__summary_message_id__": "1583967944054939741"
+ "c97b355a-dafb-4db6-9e63-eebec9cc6073|20261220T045852|Bus 74 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-20T04:01:44.116486+00:00",
+ "a78001d9-76f0-404a-abb2-9d1118da51e4|20261220T042827|Bus 54 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-20T04:01:44.116486+00:00",
+ "8c9e9510-dd34-4f03-b20b-8980b32097c0|20261220T043010|Bus PC : Manifestation - Arrêt(s) non desservi(s)": "2026-12-20T04:01:44.116486+00:00",
+ "e7f889fb-534b-4a09-9419-9d5f897f415e|20261220T043026|Bus PC : Manifestation - Arrêt(s) non desservi(s)": "2026-12-20T04:01:44.116486+00:00",
+ "2a44ca96-acc5-4d1e-a19a-4e0381e8eee0|20261220T043443|Bus 63 : Incident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-20T04:01:44.116486+00:00",
+ "__summary_message_id__": "1584058211772801025"
 }
