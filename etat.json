@@ -271,5 +271,10 @@
  "74cf9514-17d8-4c5b-8e97-78cd78e3fb6d|20261221T221645|Bus 190 : Travaux - Arrêt(s) non desservi(s)": "2026-12-21T21:52:39.847303+00:00",
  "b8067af5-c554-4ac1-b6cd-ce032d19a337|20261221T223810|Bus 260 : Accident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-21T21:52:39.847303+00:00",
  "b2a35010-a742-44de-bb0c-fc2f49dae83c|20261222T042822|Bus 21 : Travaux - Arrêt(s) non desservi(s)": "2026-12-22T03:32:46.896612+00:00",
- "__summary_message_id__": "1584775696050430013"
+ "3f2f58ae-c93c-4145-9b5c-f98f113aa3f7|20261222T051222|Bus 88 : Incident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-22T04:25:08.586693+00:00",
+ "090e7aed-6beb-4383-ae58-29e0833981d6|20261222T043227|Bus 30 : Incident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-22T04:25:08.586693+00:00",
+ "18dcff13-5ff9-4295-ac8e-47613a96955b|20261222T043236|Bus 96 : Travaux - Arrêt(s) non desservi(s)": "2026-12-22T04:25:08.586693+00:00",
+ "3f0fad1a-3bf8-41a1-8ab8-c3588660b99b|20261222T051414|Bus 290 : Travaux - Arrêt(s) non desservi(s)": "2026-12-22T04:25:08.586693+00:00",
+ "8614f0f2-bf4d-453c-a492-500442afe917|20261222T051423|Bus 290 : Travaux - Arrêt(s) non desservi(s)": "2026-12-22T04:25:08.586693+00:00",
+ "__summary_message_id__": "1584788871089094739"
 }
