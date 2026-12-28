@@ -311,5 +311,12 @@
  "43ec96e0-09a8-4f88-bd41-b504be544043|20261228T123619|Bus 96 : Travaux - Arrêt(s) non desservi(s)": "2026-12-28T12:06:19.206774+00:00",
  "f5d424f8-6928-462c-a74d-a5159640d4e9|20261228T130223|Bus 389 : Accident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-28T12:06:19.206774+00:00",
  "3ce3fa1f-eafa-4940-9bd5-32ac2f72f928|20261228T130212|Bus 289 : Accident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-28T12:06:19.206774+00:00",
- "__summary_message_id__": "1587079253873397771"
+ "eef6a055-496b-40f5-a83c-e45b34d98acb|20261228T131421|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "a250f3a3-fdcf-4e84-b159-add3fd1d73f8|20261228T131030|Bus 22 : Travaux - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "5b62341a-0ff9-4510-a0db-c01c958a659f|20261228T131412|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "de71532a-a24f-45db-887e-fac2348e9e0d|20261228T131430|Bus 22 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "8d688bb2-b366-4fbc-ad10-a62ac74bd6b0|20261228T131438|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "fcc208fb-bf95-4cda-880c-640b859853a4|20261228T131020|Bus 389 : Accident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "b9308c01-5563-4fc7-9b55-922393de54a1|20261228T131011|Bus 289 : Accident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-28T12:59:31.778212+00:00",
+ "__summary_message_id__": "1587092654745854035"
 }
