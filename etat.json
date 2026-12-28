@@ -322,5 +322,12 @@
  "b6520bdf-65e5-4452-bdc4-87fa30da62f5|20261228T143812|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T13:58:18.268519+00:00",
  "ce0ee813-d9fd-4c4f-bd6b-57b9bdcd60cd|20261228T143830|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T13:58:18.268519+00:00",
  "6ef925d6-2859-47cc-a348-18bf61be6ce3|20261228T143839|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T13:58:18.268519+00:00",
- "__summary_message_id__": "1587107439033978901"
+ "234f270d-879e-40d0-b9d7-7220ce72a7a1|20261228T161229|Bus 22 : Travaux - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "72c5f35b-b3fb-46d2-be7d-9f6153ef8ffd|20261228T161618|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "6c6ac106-7a15-4832-aa54-0829e24ebb0c|20261228T161626|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "f1707bac-4525-4a45-812b-401b66ddad7b|20261228T161209|Bus 22 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "5ddf05f7-cf1a-4976-84a6-817a3581d622|20261228T161220|Bus 22 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "7ddf6066-257f-4ab2-a2d3-6189091d0853|20261228T161608|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "717a5074-d3de-469a-937b-bab2d3d6b057|20261228T161634|Bus 30 : Mesures de sécurité - Arrêt(s) non desservi(s)": "2026-12-28T15:31:51.463215+00:00",
+ "__summary_message_id__": "1587130980047786046"
 }
