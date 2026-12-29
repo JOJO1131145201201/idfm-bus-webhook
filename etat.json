@@ -333,5 +333,9 @@
  "7d55a96a-5710-45bd-964d-0f39ee4ca12d|20261229T142012|Bus 30 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-29T13:28:51.418542+00:00",
  "755ce077-1c70-4ac6-977d-f6f2351503bc|20261229T142021|Bus 30 : Manifestation - Arrêt(s) non desservi(s)": "2026-12-29T13:28:51.418542+00:00",
  "8468ea13-4c33-484d-ba7a-5f91431de09c|20261229T183611|Bus 21 : Travaux - Arrêt(s) non desservi(s)": "2026-12-29T18:01:56.015583+00:00",
- "__summary_message_id__": "1587531138488868966"
+ "7501219d-0cdc-404c-ba49-7d16e3dd71d6|20261229T231828|Bus N13 : Travaux - Arrêt(s) non desservi(s)": "2026-12-29T22:47:37.412089+00:00",
+ "5e9dd217-f943-4aca-94fc-ddbf457bb6a4|20261229T231820|Bus N13 : Travaux - Arrêt(s) non desservi(s)": "2026-12-29T22:47:37.412089+00:00",
+ "3c6657e3-e41f-4bf2-82e0-a0bfc95924f2|20261229T233812|Bus 82 : Incident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-29T22:47:37.412089+00:00",
+ "11e996f7-d713-4a36-8d7e-6cce188018be|20261229T234011|Bus 82 : Incident sur la voie publique - Arrêt(s) non desservi(s)": "2026-12-29T22:47:37.412089+00:00",
+ "__summary_message_id__": "1587603038737014815"
 }
